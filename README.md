@@ -42,7 +42,7 @@ curl -X POST localhost:3000/reservas -H 'Content-Type: application/json' \
 
 | Nome | Usuário do GitHub | Parte principal |
 | :--- | :--- | :--- |
-| | | |
+| Jamily Alves Rodrigues | Milly56 | `dominio.ts` (Evento e erros OO) e README (perguntas de OO) |
 
 ### Decisões
 
