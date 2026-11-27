@@ -66,6 +66,22 @@ vez.
 
 O que os números mostram:
 
+## Perguntas de Programação Funcional
+
+### O que ganhamos com `preco.ts` puro?
+
+As funções de `preco.ts` recebem os dados necessários e retornam um novo resultado, sem modificar pessoas, ingressos ou listas recebidas. Isso torna os cálculos previsíveis: para os mesmos argumentos, o resultado é sempre o mesmo. O módulo pode ser testado diretamente, sem iniciar o servidor ou depender de pagamento e concorrência.
+
+### Como vocês testariam `preco.ts` sem subir o servidor?
+
+Chamaríamos `valorDoIngresso(80)("meia")`, `montarIngressos(100, pessoas, direitoAMeia)` e `calcularTotal(ingressos)` diretamente em testes com dados conhecidos. Também podemos testar `aplicarTaxa(0.1)(100)` e verificar que as listas originais continuam sem alterações.
+
+### Por que foram usadas funções puras, fábricas de funções, `map()` e `reduce()`?
+
+Funções puras evitam efeitos colaterais e tornam o cálculo fácil de compreender e testar. `valorDoIngresso()` e `aplicarTaxa()` são fábricas: recebem uma configuração e retornam uma função pronta para calcular vários valores. `montarIngressos()` usa `map()` para criar um ingresso para cada pessoa preservando a ordem e sem alterar o pedido original. `calcularTotal()` usa `reduce()` para agregar os valores dos ingressos e, em seguida, aplica a taxa de serviço.
+
+*Tabela do benchmark pendente: a implementação completa ainda depende da exportação de `criarBilheteria` em `src/bilheteria.ts`, necessária para iniciar o servidor e obter resultados reais.*
+
 ## Perguntas de Orientação a Objetos
 
 ### Onde há encapsulamento?
